@@ -28,6 +28,7 @@
 // POSSIBILITY OF SUCH DAMAGE.
 
 #include "colmap/sfm/observation_manager.h"
+#include "cassert"
 
 #include "colmap/estimators/alignment.h"
 #include "colmap/geometry/triangulation.h"
