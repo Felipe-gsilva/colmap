@@ -8,19 +8,7 @@ if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.30")
     cmake_policy(SET CMP0167 NEW)
 endif()
 
-find_package(Boost REQUIRED)
-
-if(TARGET Boost::boost)
-  message(STATUS "Using modular Boost targets (no per-component config files found)")
-  add_library(Boost::graph INTERFACE IMPORTED)
-  add_library(Boost::program_options INTERFACE IMPORTED)
-  add_library(Boost::system INTERFACE IMPORTED)
-  target_link_libraries(Boost::graph INTERFACE Boost::boost)
-  target_link_libraries(Boost::program_options INTERFACE Boost::boost)
-  target_link_libraries(Boost::system INTERFACE Boost::boost)
-else()
-  find_package(Boost ${COLMAP_FIND_TYPE} COMPONENTS graph program_options system)
-endif()
+find_package(Boost REQUIRED COMPONENTS graph program_options)
 
 find_package(Eigen3 ${COLMAP_FIND_TYPE})
 
